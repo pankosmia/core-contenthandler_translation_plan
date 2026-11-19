@@ -56,6 +56,54 @@
     "error": {
       "en": "Error happened :",
       "fr": "Une erreur est survenue: "
+    },
+    "editor_save_button": {
+      "en": "Save",
+      "fr": "Sauvegarder"
+    },
+    "editor_single_item": {
+      "en": "{{count}} item",
+      "fr": "{{count}} élément"
+    },
+    "editor_multiple_items": {
+      "en": "{{count}} items",
+      "fr": "{{count}} éléments"
+    },
+    "editor_key_new": {
+      "en": "Enter new key",
+      "fr": "Saisir une nouvelle clé"
+    },
+    "editor_key_select": {
+      "en": "Select a key",
+      "fr": "Sélectionner une clé"
+    },
+    "editor_no_key_options": {
+      "en": "No key options",
+      "fr": "Aucune clé disponible"
+    },
+    "editor_error_key_exists": {
+      "en": "Key already exists",
+      "fr": "Cette clé existe déjà"
+    },
+    "editor_invalid_json": {
+      "en": "Invalid JSON",
+      "fr": "JSON invalide"
+    },
+    "editor_error_update": {
+      "en": "Update error",
+      "fr": "Erreur lors de la mise à jour"
+    },
+    "editor_error_delete": {
+      "en": "Delete error",
+      "fr": "Erreur lors de la suppression"
+    },
+    "editor_error_add": {
+      "en": "Add error",
+      "fr": "Erreur lors de l'ajout"
+    },
+    "editor_show_less": {
+      "en": "(Show less)",
+      "fr": "(Afficher moins)"
     }
   }
 }

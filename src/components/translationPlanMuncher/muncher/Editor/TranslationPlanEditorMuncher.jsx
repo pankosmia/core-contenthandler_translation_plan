@@ -1,18 +1,21 @@
 import { JsonEditor } from "json-edit-react";
-import { useState, useEffect, useContext } from "react";
-import { Box, Icon } from "@mui/material";
+import { useState, useEffect } from "react";
+import { Box } from "@mui/material";
 import { getJson, postJson } from "pankosmia-lib/http";
 import GraphiteTest from "../../../GraphiteTest";
 import { Button } from "@mui/material";
 import { doI18n } from "pankosmia-lib/i18n";
 import { enqueueSnackbar } from "notistack";
 import { IconAdd, IconClose, IconDelete, IconDone, IconEdit } from "./icons";
-export default function TranslationPlanEditorMuncher({ debugRef, i18nRef, typographyRef }) {
-  console.log("🚀 ~ TranslationPlanEditorMuncher ~ typographyRef:", typographyRef)
+export default function TranslationPlanEditorMuncher({
+  debugRef,
+  i18nRef,
+  typographyRef,
+}) {
   const [data, setData] = useState({});
   const [unsavedData, setUnsavedData] = useState(false);
-  console.log(IconAdd, IconEdit);
   let key = "git.door43.org/BurritoTruck/greek_sentence_plan";
+
   useEffect(() => {
     const doFetch = async () => {
       const planResponse = await getJson(
@@ -67,9 +70,9 @@ export default function TranslationPlanEditorMuncher({ debugRef, i18nRef, typogr
   const adjSelectedFontClass = isGraphite
     ? typographyRef.current.font_set
     : typographyRef.current.font_set.replace(
-      /Pankosmia-AwamiNastaliq(.*)Pankosmia-NotoNastaliqUrdu/gi,
-      "Pankosmia-NotoNastaliqUrdu",
-    );
+        /Pankosmia-AwamiNastaliq(.*)Pankosmia-NotoNastaliqUrdu/gi,
+        "Pankosmia-NotoNastaliqUrdu",
+      );
   const panksomsiaTheme = {
     styles: {
       container: {
@@ -95,65 +98,73 @@ export default function TranslationPlanEditorMuncher({ debugRef, i18nRef, typogr
     },
   };
   const icons = {
-    edit: { content : (IconEdit)},
-    add: { content: (IconAdd) },
-    delete: { content: (IconDelete) },
-    close: { content: (IconClose) },
-    done: { content: (IconDone) }
-  }
+    edit: { content: IconEdit },
+    add: { content: IconAdd },
+    delete: { content: IconDelete },
+    close: { content: IconClose },
+    done: { content: IconDone },
+  };
   return (
-    <Box sx={{ display: "flex", flexDirection: "column" }} className={adjSelectedFontClass}>
-
+    <Box
+      sx={{ display: "flex", flexDirection: "column" }}
+      className={adjSelectedFontClass}
+    >
       <JsonEditor
         data={data}
         rootName={data?.short_name}
         setData={setData}
         onUpdate={() => setUnsavedData(true)}
-        theme={{...panksomsiaTheme,icons}}
+        theme={{ ...panksomsiaTheme, icons }}
         restrictEdit={restrictEditFilter}
         restrictAdd={restrictAddFilter}
         restrictDelete={restrictDeleteFilter}
         showCollectionCount="when-closed"
-
+        collapse={1}
         translations={{
           ITEM_SINGLE: doI18n(
-            "pages:i18n-editor:single_translation",
+            "pages:core-contenthandler_translation_plan:editor_single_item",
             i18nRef.current,
           ),
           ITEMS_MULTIPLE: doI18n(
-            "pages:i18n-editor:multiple_translations",
+            "pages:core-contenthandler_translation_plan:editor_multiple_items",
             i18nRef.current,
           ),
           KEY_NEW: doI18n(
-            "pages:i18n-editor:translation_new",
+            "pages:core-contenthandler_translation_plan:editor_key_new",
             i18nRef.current,
           ),
           KEY_SELECT: doI18n(
-            "pages:i18n-editor:translation_select",
+            "pages:core-contenthandler_translation_plan:editor_key_select",
             i18nRef.current,
           ),
           NO_KEY_OPTIONS: doI18n(
-            "pages:i18n-editor:no_translation_options",
+            "pages:core-contenthandler_translation_plan:editor_no_key_options",
             i18nRef.current,
           ),
           ERROR_KEY_EXISTS: doI18n(
-            "pages:i18n-editor:error_translation_exists",
+            "pages:core-contenthandler_translation_plan:editor_error_key_exists",
             i18nRef.current,
           ),
           ERROR_INVALID_JSON: doI18n(
-            "pages:i18n-editor:invalid_json",
+            "pages:core-contenthandler_translation_plan:editor_invalid_json",
             i18nRef.current,
           ),
           ERROR_UPDATE: doI18n(
-            "pages:i18n-editor:error_update",
+            "pages:core-contenthandler_translation_plan:editor_error_update",
             i18nRef.current,
           ),
           ERROR_DELETE: doI18n(
-            "pages:i18n-editor:error_delete",
+            "pages:core-contenthandler_translation_plan:editor_error_delete",
             i18nRef.current,
           ),
-          ERROR_ADD: doI18n("pages:i18n-editor:error_add", i18nRef.current),
-          SHOW_LESS: doI18n("pages:i18n-editor:show_less", i18nRef.current),
+          ERROR_ADD: doI18n(
+            "pages:core-contenthandler_translation_plan:editor_error_add",
+            i18nRef.current,
+          ),
+          SHOW_LESS: doI18n(
+            "pages:core-contenthandler_translation_plan:editor_show_less",
+            i18nRef.current,
+          ),
         }}
       />
       <Button
@@ -173,7 +184,10 @@ export default function TranslationPlanEditorMuncher({ debugRef, i18nRef, typogr
           saveData();
         }}
       >
-        {doI18n("pages:i18n-editor:save_button", i18nRef.current)}
+        {doI18n(
+          "pages:core-contenthandler_translation_plan:editor_save_button",
+          i18nRef.current,
+        )}
       </Button>
     </Box>
   );
