@@ -14,6 +14,8 @@ export default function TranslationPlanEditorMuncher({
 }) {
   const [data, setData] = useState({});
   const [unsavedData, setUnsavedData] = useState(false);
+  const [savingData, setSavingData] = useState(false);
+  const [saveStatus, setSaveStatus] = useState("");
   let key = "git.door43.org/BurritoTruck/greek_sentence_plan";
 
   useEffect(() => {
@@ -36,23 +38,40 @@ export default function TranslationPlanEditorMuncher({
   }, [key]);
 
   const saveData = async () => {
+    setSavingData(true);
+    setSaveStatus("saving");
     const payload = JSON.stringify({ payload: JSON.stringify(data) });
-    const response = await postJson(
-      `/api/burrito/ingredient/raw/${key}?ipath=plan.json`,
-      payload,
-      debugRef.current,
-    );
-    if (response.ok) {
-      enqueueSnackbar(
-        `${doI18n("pages:core-local-workspace:saved", i18nRef.current)}`,
-        { variant: "success" },
+    try {
+      const response = await postJson(
+        `/api/burrito/ingredient/raw/${key}?ipath=plan.json`,
+        payload,
+        debugRef.current,
       );
-      setUnsavedData(false);
-    } else {
+      if (response.ok) {
+        enqueueSnackbar(
+          `${doI18n("pages:core-local-workspace:saved", i18nRef.current)}`,
+          { variant: "success" },
+        );
+        setUnsavedData(false);
+        setSaveStatus("saved");
+      } else {
+        enqueueSnackbar(
+          `${doI18n("pages:core-local-workspace:save_error", i18nRef.current)}: ${response.status}`,
+          { variant: "error" },
+        );
+        setSaveStatus("unsaved");
+      }
+    } catch {
+      setSaveStatus("unsaved");
       enqueueSnackbar(
-        `${doI18n("pages:core-local-workspace:save_error", i18nRef.current)}: ${response.status}`,
+        doI18n(
+          "pages:core-contenthandler_translation_plan:editor_save_error",
+          i18nRef.current,
+        ),
         { variant: "error" },
       );
+    } finally {
+      setSavingData(false);
     }
   };
   const restrictEditFilter = ({ value }) => typeof value !== "string";
@@ -79,7 +98,7 @@ export default function TranslationPlanEditorMuncher({
         padding: "0 16px 0 48px",
         backgroundColor: "inherited",
         fontFamily: "",
-        fontSize: "xx-large",
+        fontSize: "x-large",
         color: "#441650",
       },
       property: "#441650",
@@ -101,19 +120,30 @@ export default function TranslationPlanEditorMuncher({
     edit: { content: IconEdit },
     add: { content: IconAdd },
     delete: { content: IconDelete },
-    close: { content: IconClose },
-    done: { content: IconDone },
+    cancel: { content: IconClose },
+    ok: { content: IconDone },
   };
   return (
     <Box
       sx={{ display: "flex", flexDirection: "column" }}
       className={adjSelectedFontClass}
     >
+      {saveStatus && (
+        <Box role="status" aria-live="polite" sx={{ mx: 2 }}>
+          {doI18n(
+            `pages:core-contenthandler_translation_plan:editor_${saveStatus}`,
+            i18nRef.current,
+          )}
+        </Box>
+      )}
       <JsonEditor
         data={data}
         rootName={data?.short_name}
         setData={setData}
-        onUpdate={() => setUnsavedData(true)}
+        onUpdate={() => {
+          setUnsavedData(true);
+          setSaveStatus("unsaved");
+        }}
         theme={{ ...panksomsiaTheme, icons }}
         restrictEdit={restrictEditFilter}
         restrictAdd={restrictAddFilter}
@@ -178,14 +208,17 @@ export default function TranslationPlanEditorMuncher({
         color="secondary"
         size="large"
         variant="contained"
-        aria-label="save"
-        disabled={!unsavedData}
+        aria-label={doI18n(
+          "pages:core-contenthandler_translation_plan:editor_save_button",
+          i18nRef.current,
+        )}
+        disabled={!unsavedData || savingData}
         onClick={() => {
           saveData();
         }}
       >
         {doI18n(
-          "pages:core-contenthandler_translation_plan:editor_save_button",
+          `pages:core-contenthandler_translation_plan:editor_${savingData ? "saving" : "save_button"}`,
           i18nRef.current,
         )}
       </Button>
