@@ -1,4 +1,5 @@
 import TranslationPlanViewerMuncher from "../../components/translationPlanMuncher/muncher/Viewer/TranslationPlanViewerMuncher";
+import TranslationPlanEditorMuncher from "../../components/translationPlanMuncher/muncher/Editor/TranslationPlanEditorMuncher";
 import { WrapperNav } from "../../components/translationPlanMuncher/wrapperMuncher/WrapperNav";
 import { useEffect, useContext, useState } from "react";
 import { getJson } from "pankosmia-lib/http";
@@ -8,10 +9,9 @@ import {
   debugContext,
   i18nContext,
   typographyContext,
-  Header
+  Header,
 } from "pankosmia-rcl";
 import { Box, Button } from "@mui/material";
-import NewTranslationPlan from "../New/NewTranslationPlanContent";
 
 export default function MuncherTest() {
   const { systemBcv } = useContext(bcvContext);
@@ -63,7 +63,9 @@ export default function MuncherTest() {
     >
       <Box>
         <Header
-          titleKey={"pages:core-contenthandler_translation_plan:titleMuncherTest"}
+          titleKey={
+            "pages:core-contenthandler_translation_plan:titleMuncherTest"
+          }
           currentId="content"
           requireNet={false}
         />
@@ -72,11 +74,31 @@ export default function MuncherTest() {
         <WrapperNav flavor={"x-translationplan"} />
       </Box>
 
-      <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
+      <Box
+        sx={{
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+          flexDirection: "row",
+          display: "flex",
+        }}
+      >
         {metadata && (
           <Box sx={{ flex: 1, margin: 2 }}>
             <Button onClick={handleCreate}> Create Translation Plan </Button>
             <TranslationPlanViewerMuncher
+              key={metadata.local_path}
+              metadata={metadata}
+              debugRef={debugRef}
+              systemBcv={systemBcv}
+              i18nRef={i18nRef}
+              typographyRef={typographyRef}
+            />
+          </Box>
+        )}
+        {metadata && (
+          <Box sx={{ flex: 1, margin: 2 }}>
+            <TranslationPlanEditorMuncher
               key={metadata.local_path}
               metadata={metadata}
               debugRef={debugRef}

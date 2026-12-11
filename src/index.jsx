@@ -6,15 +6,15 @@ import NewTranslationPlan from "./pages/New/NewTranslationPlanContent";
 import MuncherTest from "./pages/Test/MuncherTest";
 import { SnackbarProvider, MaterialDesignContent } from "notistack";
 import { styled } from "@mui/material";
-
+import Editor from "./components/translationPlanMuncher/muncher/Editor/TranslationPlanEditorMuncher";
 const router = createHashRouter([
-  {
-    path: "/",
-    element: <MuncherTest />,
-  },
   {
     path: "createDocument/translationPlan",
     element: <NewTranslationPlan />,
+  },
+  {
+    path: "/",
+    element: <MuncherTest />,
   },
 ]);
 
