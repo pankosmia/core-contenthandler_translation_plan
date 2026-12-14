@@ -56,6 +56,70 @@
     "error": {
       "en": "Error happened :",
       "fr": "Une erreur est survenue: "
+    },
+    "editor_save_button": {
+      "en": "Save",
+      "fr": "Sauvegarder"
+    },
+    "editor_unsaved": {
+      "en": "You have unsaved changes.",
+      "fr": "Vous avez des modifications non enregistrées."
+    },
+    "editor_saving": {
+      "en": "Saving...",
+      "fr": "Enregistrement en cours..."
+    },
+    "editor_saved": {
+      "en": "All changes are saved.",
+      "fr": "Toutes les modifications sont enregistrées."
+    },
+    "editor_save_error": {
+      "en": "Could not save your changes. Please try again.",
+      "fr": "Impossible d'enregistrer vos modifications. Veuillez réessayer."
+    },
+    "editor_single_item": {
+      "en": "{{count}} item",
+      "fr": "{{count}} élément"
+    },
+    "editor_multiple_items": {
+      "en": "{{count}} items",
+      "fr": "{{count}} éléments"
+    },
+    "editor_key_new": {
+      "en": "Enter new key",
+      "fr": "Saisir une nouvelle clé"
+    },
+    "editor_key_select": {
+      "en": "Select a key",
+      "fr": "Sélectionner une clé"
+    },
+    "editor_no_key_options": {
+      "en": "No key options",
+      "fr": "Aucune clé disponible"
+    },
+    "editor_error_key_exists": {
+      "en": "Key already exists",
+      "fr": "Cette clé existe déjà"
+    },
+    "editor_invalid_json": {
+      "en": "Invalid JSON",
+      "fr": "JSON invalide"
+    },
+    "editor_error_update": {
+      "en": "Could not update this value. Check that the value is valid.",
+      "fr": "Impossible de modifier cette valeur. Vérifiez qu'elle est valide."
+    },
+    "editor_error_delete": {
+      "en": "Could not delete this item. Text values and the last item in a group are protected.",
+      "fr": "Impossible de supprimer cet élément. Les valeurs textuelles et le dernier élément d'un groupe sont protégés."
+    },
+    "editor_error_add": {
+      "en": "Could not add this item. Check that its key is unique and its value is valid.",
+      "fr": "Impossible d'ajouter cet élément. Vérifiez que sa clé est unique et que sa valeur est valide."
+    },
+    "editor_show_less": {
+      "en": "(Show less)",
+      "fr": "(Afficher moins)"
     }
   }
 }
