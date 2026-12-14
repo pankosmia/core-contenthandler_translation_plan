@@ -1,7 +1,7 @@
 import { JsonEditor } from "json-edit-react";
 import { useState, useEffect } from "react";
 import { Box } from "@mui/material";
-import { getJson, postJson } from "pankosmia-lib/http";
+import { getJson, postJson, postEmpty } from "pankosmia-lib/http";
 import GraphiteTest from "../../../GraphiteTest";
 import { Button } from "@mui/material";
 import { doI18n } from "pankosmia-lib/i18n";
@@ -74,6 +74,17 @@ export default function TranslationPlanEditorMuncher({
       setSavingData(false);
     }
   };
+  const handleCollapse = ({ path, collapsed }) => {
+    if (collapsed || path.length !== 2 || path[0] !== "sections") return;
+    const section = data.sections?.[path[1]];
+    const [chapter, verse] = section?.cv?.[0]?.split(":") ?? [];
+    if (!section?.bookCode || !chapter || !verse) return;
+    postEmpty(
+      `/api/navigation/bcv/${section.bookCode}/${chapter}/${verse}`,
+      debugRef.current,
+    );
+  };
+
   const restrictEditFilter = ({ value }) => typeof value !== "string";
 
   const restrictAddFilter = ({ value }) =>
@@ -140,6 +151,7 @@ export default function TranslationPlanEditorMuncher({
         data={data}
         rootName={data?.short_name}
         setData={setData}
+        onCollapse={handleCollapse}
         onUpdate={() => {
           setUnsavedData(true);
           setSaveStatus("unsaved");
