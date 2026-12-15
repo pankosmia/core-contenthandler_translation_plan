@@ -1,3 +1,3 @@
 import TranslationPlanViewerMuncher from "./Viewer/TranslationPlanViewerMuncher";
-
-export { TranslationPlanViewerMuncher };
+import TranslationPlanEditorMuncher from "./Editor/TranslationPlanEditorMuncher";
+export { TranslationPlanViewerMuncher, TranslationPlanEditorMuncher };
